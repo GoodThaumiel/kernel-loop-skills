@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kernel Design Agent"
+  short_description: "以硬件实测指导算子设计、并行对照、整网验收和跨模型经验复用"
+  default_prompt: "请用 $kernel-design-agent 优化当前模型，沿用项目验收条件，复现基线后按实测瓶颈迭代，保留成败记录和可复现的最佳版本。"

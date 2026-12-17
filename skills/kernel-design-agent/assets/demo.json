@@ -1,0 +1,10 @@
+{
+  "device": "local-cpu",
+  "environment": "demo-only: same Python process settings and host",
+  "workload": "integer sum of squares, fixed input, 4 calls per window",
+  "reference": "exact integer closed form and signed inputs",
+  "boundary": "host perf_counter_ns around synchronous calls, resident input",
+  "checks": ["regular", "tail", "empty"],
+  "requests": 4,
+  "windows": 20
+}

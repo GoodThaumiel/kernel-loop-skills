@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+experiments/
+*.bin
+*.so
+*.o
+*.log
+.env
+*.pem
+*.key
+PROF_*/

@@ -1,0 +1,23 @@
+{
+  "workload": "independent rows, recurrent scaled add, fixed width",
+  "reference": "float32 recurrence on quantized inputs",
+  "requests": 19, "micro_batch": 8, "blocks": 8,
+  "steps": 4, "warmup": 5, "windows": 32, "seed": 43,
+  "cases": ["warm", "cold"],
+  "layout": {
+    "x": ["float16", 1024],
+    "state": ["float16", 1024],
+    "weights": ["float16", 1024],
+    "y": ["float16", 1024]
+  },
+  "workspace_bytes": 0,
+  "return_state": false,
+  "checks_per_tensor": {
+    "output": {"max_abs": 0.001, "mse": 0.000001, "cos": 0.9999},
+    "history": {"max_abs": 0.001, "mse": 0.000001, "cos": 0.9999}
+  },
+  "variants": {
+    "base": {"KDA_TILE": 256},
+    "wide": {"KDA_TILE": 1024}
+  }
+}
